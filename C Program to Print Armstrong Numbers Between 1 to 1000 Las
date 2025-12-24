@@ -1,0 +1,28 @@
+#include <stdio.h>
+int main() {
+    int num, originalNum, digit, sum, count, i, power;
+    printf("Armstrong numbers between 1 and 1000 are:\n");
+    for (num = 1; num <= 1000; num++) {
+        originalNum = num;
+        count = 0;
+        sum = 0;
+        while (originalNum != 0) {
+            originalNum = originalNum / 10;
+            count++;
+        }
+        originalNum = num;
+        while (originalNum != 0) {
+            digit = originalNum % 10;
+            power = 1;
+            for (i = 1; i <= count; i++) {
+                power = power * digit;
+            }
+            sum = sum + power;
+            originalNum = originalNum / 10;
+        }
+        if (sum == num) {
+            printf("%d ", num);
+        }
+    }
+    return 0;
+}
